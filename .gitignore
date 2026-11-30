@@ -1,0 +1,4 @@
+# Chrome/Edge профили и временные артефакты скриптов проверки
+.taste-skill/
+node_modules/
+*.log
