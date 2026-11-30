@@ -160,7 +160,12 @@ if (width < 500) {
   await call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })
 }
 
-const url = `http://127.0.0.1:${port}/${getArg('url', 'index.html').replace(/^\/+/, '')}`
+// Относительный путь обслуживается локальным сервером, абсолютный URL
+// открывается как есть — так проверяется уже опубликованная страница.
+const targetArg = getArg('url', 'index.html')
+const url = /^https?:\/\//.test(targetArg)
+  ? targetArg
+  : `http://127.0.0.1:${port}/${targetArg.replace(/^\/+/, '')}`
 await call('Page.navigate', { url })
 await new Promise((r) => {
   const started = Date.now()
