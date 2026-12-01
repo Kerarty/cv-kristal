@@ -74,6 +74,9 @@ td:last-child { width: 15%; white-space: nowrap; color: var(--muted); font-size:
 .skills div { display: flex; justify-content: space-between; gap: 8pt; padding: 2.4pt 0; border-bottom: .4pt dotted #d7dce7; }
 .skills span:last-child { color: var(--muted); text-align: right; }
 
+.verdict { width: 100%; border-collapse: collapse; margin-top: 6pt; font-size: 8.6pt; }
+.verdict td { border-bottom: .4pt solid #e3e7ef; padding: 3pt 0; vertical-align: baseline; }
+.verdict .v-num { width: 62pt; font-family: 'Prata', Georgia, serif; font-size: 12pt; color: var(--blue); white-space: nowrap; }
 .foot { margin-top: 12pt; padding-top: 6pt; border-top: .6pt solid var(--line); font-size: 7.6pt; color: var(--muted); letter-spacing: .04em; }
 
 .note { font-size: 8.4pt; color: var(--muted); font-style: italic; margin-top: 3pt; }
@@ -190,7 +193,7 @@ strong { color: var(--blue); font-weight: 600; }
       <tr><td>User Stories с Acceptance Criteria</td><td><span class="tag yes">уверенно</span></td><td>US-04 с четырьмя критериями «дано–когда–тогда»; в SDK AC стали spec-check.</td></tr>
       <tr><td>SRS и функциональные спецификации</td><td><span class="tag mid">рабочий</span></td><td>FR-01…FR-06 и NFR с проверками; записки по стандарту БГУИР.</td></tr>
       <tr><td>SDLC, Agile: Scrum, Kanban, Waterfall</td><td><span class="tag mid">рабочий</span></td><td>Итерации с бэклогом и релизами; Jira и Confluence; понимаю, когда уместен водопад.</td></tr>
-      <tr><td>Битрикс24</td><td><span class="tag no">не работал</span></td><td>Не приписываю опыт. Задачи веду в Jira и Confluence; на рабочий уровень выйду за неделю.</td></tr>
+      <tr><td>Битрикс24</td><td><span class="tag no">базово</span></td><td>Изучал на демо-контуре: задачи, канбан, CRM-сделки. В рабочем проекте не вёл — поэтому не называю опытом.</td></tr>
       <tr><td>Figma, Miro, Balsamiq</td><td><span class="tag mid">рабочий</span></td><td>Макеты своих приложений — в HTML/CSS; в Figma правлю чужие макеты; Miro и Balsamiq базово.</td></tr>
       <tr><td>Draw.io, Lucidchart, Visio</td><td><span class="tag yes">уверенно</span></td><td>Схемы процессов и архитектуры; BPMN-модель собрана вручную в SVG.</td></tr>
       <tr><td>Связующее звено бизнес ↔ разработка</td><td><span class="tag yes">уверенно</span></td><td>Работал с обеих сторон: писал код по чужим контрактам и ставил задачи себе.</td></tr>
@@ -218,9 +221,16 @@ strong { color: var(--blue); font-weight: 600; }
     <p class="lead" style="font-size:9pt">
       Не подхожу под пункт «опыт от двух лет в должности» формально — и не пытаюсь это обойти.
       Взамен приношу проверяемую привычку: доводить требования до состояния, в котором их можно проверить
-      автоматически. Это дешевле, чем аналитик, который пишет документы, но не отвечает за то, что по ним собрали.
+      автоматически.
     </p>
-    <p class="lead" style="font-size:9pt;margin-top:6pt">
+    <table class="verdict">
+      <tbody>
+        <tr><td class="v-num">2 года</td><td>срок, который закрываю практикой, а не записью в трудовой</td></tr>
+        <tr><td class="v-num">11</td><td>внешних контрактов, сведённых в одно требование</td></tr>
+        <tr><td class="v-num">194</td><td>проверки, которые ловят нарушение требований до релиза</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="font-size:9pt;margin-top:7pt">
       Готов встретиться на Смоленской, 15: принесу модель процесса и разберу её с вашими заказчиками.
     </p>
   </div>
