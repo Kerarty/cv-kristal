@@ -153,7 +153,7 @@ if (width < 500) {
     width,
     height,
     deviceScaleFactor: 1,
-    mobile: true,
+    mobile: false,
     screenWidth: width,
     screenHeight: height,
   })

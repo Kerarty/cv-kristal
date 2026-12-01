@@ -1310,13 +1310,12 @@ p { margin: 0; }
 .callout {
   position: relative;
   margin-top: clamp(28px, 4vw, 44px);
-  padding: clamp(24px, 3vw, 34px);
   background: var(--blue);
   color: #eef2fa;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 22px 40px;
+  grid-template-columns: 132px minmax(0, 1fr) minmax(230px, .62fr);
+  align-items: stretch;
+  border-left: 4px solid var(--gold);
 }
 
 .callout::before {
@@ -1330,16 +1329,88 @@ p { margin: 0; }
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
-.callout-k { color: var(--gold); grid-column: 1 / -1; }
-
-.callout > p:not(.callout-k) {
-  font-size: 1.02rem;
-  line-height: 1.6;
-  max-width: 62ch;
-  color: #e2e8f5;
+/* левая колонка — штамп, как на бланке */
+.callout-mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(22px, 2.6vw, 30px) 16px clamp(22px, 2.6vw, 30px) clamp(20px, 2.4vw, 28px);
+  border-right: 1px solid rgba(227, 202, 140, .26);
 }
 
-.callout .btn { grid-row: 2 / 3; }
+.callout-mark span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.callout-mark b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.42rem;
+  line-height: 1.1;
+  color: #fff;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: .01em;
+}
+
+.callout-body {
+  padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.callout-k { color: var(--gold); }
+
+.callout-quote {
+  font-family: var(--serif);
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+  line-height: 1.52;
+  color: #f2f5fb;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.callout-btn { margin-top: auto; }
+
+/* правая колонка — три факта с цифрами */
+.callout-stats {
+  margin: 0;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  border-left: 1px solid rgba(227, 202, 140, .26);
+}
+
+.callout-stats > div {
+  padding: 15px clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid rgba(227, 202, 140, .16);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.callout-stats > div:last-child { border-bottom: 0; }
+
+.callout-num {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.1vw, 1.85rem);
+  line-height: 1;
+  color: var(--gold-l);
+}
+
+.callout-cap {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #c3cfe7;
+}
 
 /* --------------------------------------------------------------------------
    Контакты
@@ -1541,7 +1612,44 @@ p { margin: 0; }
     grid-template-columns: 1fr;
     align-items: start;
   }
-  .callout .btn { grid-row: auto; width: 100%; justify-content: center; }
+
+  /* штамп становится горизонтальной строкой над цитатой */
+  .callout-mark {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px 18px 0;
+    border-right: 0;
+  }
+  .callout-mark b {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 1.1rem;
+  }
+  .callout-mark span { order: 2; }
+
+  .callout-stats {
+    border-left: 0;
+    border-top: 1px solid rgba(227, 202, 140, .26);
+    grid-template-rows: none;
+  }
+  .callout-stats > div {
+    display: block;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(227, 202, 140, .16);
+  }
+  .callout-num {
+    min-width: 0;
+    margin-bottom: 3px;
+    font-size: 25px;
+    line-height: 1.05;
+  }
+  .callout-quote { font-size: 17px; line-height: 1.5; }
+  .callout-cap { font-size: 12px; }
+
+  .callout-body { gap: 14px; padding: 14px 18px 20px; }
+  .callout-btn { width: 100%; justify-content: center; }
 }
 
 @media (max-width: 560px) {
@@ -1641,8 +1749,31 @@ p { margin: 0; }
 
   .matrix-head { display: grid; }
   .mrow { break-inside: avoid; grid-template-columns: 1fr 90pt 1.6fr; }
-  .callout { background: #fff; border: 1pt solid var(--blue); color: #111; }
+  .callout {
+    background: #fff;
+    border: 1pt solid var(--blue);
+    border-left: 3pt solid var(--blue);
+    color: #111;
+    grid-template-columns: 1fr;
+    break-inside: avoid;
+  }
   .callout::before, .dossier::before { display: none; }
+  .callout-mark {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10pt;
+    padding: 8pt 10pt 0;
+    border-right: 0;
+  }
+  .callout-mark b { writing-mode: horizontal-tb; transform: none; font-size: 13pt; color: var(--blue); }
+  .callout-mark span { color: #666; }
+  .callout-body { padding: 8pt 10pt 10pt; }
+  .callout-quote { color: #222; font-size: 11pt; }
+  .callout-btn { display: none !important; }
+  .callout-stats { border-left: 0; border-top: 1pt solid #ccc; }
+  .callout-stats > div { padding: 6pt 10pt; flex-direction: row; align-items: baseline; gap: 10pt; }
+  .callout-num { color: var(--blue); font-size: 13pt; min-width: 60pt; }
+  .callout-cap { color: #444; font-size: 9pt; }
   .callout > p:not(.callout-k) { color: #222; }
   .callout-k { color: var(--blue); }
 
